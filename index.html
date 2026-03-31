@@ -24,13 +24,13 @@
 body {
 background: var(–bg);
 color: var(–ink);
-font-family: ‘Syne’, sans-serif;
+font-family: 'Syne', sans-serif;
 min-height: 100dvh;
 display: flex;
 flex-direction: column;
 align-items: center;
-padding: 28px 16px 60px;
-gap: 32px;
+padding: 20px 16px 60px;
+gap: 14px;
 }
 
 /* ── Header ─────────────────────────────────────────────────── */
@@ -39,22 +39,22 @@ width: 100%;
 max-width: 580px;
 display: flex;
 flex-direction: column;
-gap: 4px;
+gap: 2px;
 }
 h1 {
-font-size: clamp(2.4rem, 9vw, 3.8rem);
+font-size: clamp(1.8rem, 7vw, 2.8rem);
 font-weight: 800;
 letter-spacing: -0.03em;
 line-height: 0.95;
 }
 h1 span { color: var(–accent); }
 header p {
-font-family: ‘Syne Mono’, monospace;
-font-size: 0.65rem;
+font-family: 'Syne Mono', monospace;
+font-size: 0.6rem;
 color: var(–muted);
 letter-spacing: 0.1em;
 text-transform: uppercase;
-margin-top: 6px;
+margin-top: 4px;
 }
 
 /* ── Drop zone ──────────────────────────────────────────────── */
@@ -63,24 +63,23 @@ width: 100%;
 max-width: 580px;
 border: 2px dashed var(–border);
 border-radius: var(–r);
-padding: 32px 20px;
+padding: 12px 16px;
 display: flex;
-flex-direction: column;
+flex-direction: row;
 align-items: center;
-gap: 10px;
+gap: 12px;
 cursor: pointer;
 background: var(–card);
 transition: border-color 0.2s, background 0.2s;
 }
 #dropzone.over { border-color: var(–accent); background: #fdf5f4; }
-#dropzone svg { color: var(–muted); }
+#dropzone svg { color: var(–muted); flex-shrink: 0; }
 #dropzone .dz-label {
-font-family: ‘Syne Mono’, monospace;
-font-size: 0.7rem;
+font-family: 'Syne Mono', monospace;
+font-size: 0.65rem;
 color: var(–muted);
-text-align: center;
-line-height: 1.7;
-letter-spacing: 0.05em;
+line-height: 1.6;
+letter-spacing: 0.04em;
 }
 #dropzone .dz-label strong { color: var(–accent); }
 #fileInput { display: none; }
@@ -92,24 +91,24 @@ max-width: 580px;
 background: var(–card);
 border: 1px solid var(–border);
 border-radius: var(–r);
-padding: 20px;
+padding: 14px 16px;
 display: flex;
 flex-direction: column;
-gap: 16px;
+gap: 12px;
 }
 .ctrl-row {
 display: flex;
 align-items: center;
-gap: 14px;
+gap: 12px;
 }
 .ctrl-label {
-font-family: ‘Syne Mono’, monospace;
+font-family: 'Syne Mono', monospace;
 font-size: 0.62rem;
 text-transform: uppercase;
 letter-spacing: 0.12em;
 color: var(–muted);
 white-space: nowrap;
-width: 90px;
+width: 82px;
 flex-shrink: 0;
 }
 input[type=range] {
@@ -129,109 +128,13 @@ background: var(–ink);
 cursor: pointer;
 }
 .ctrl-val {
-font-family: ‘Syne Mono’, monospace;
+font-family: 'Syne Mono', monospace;
 font-size: 0.78rem;
 font-weight: 700;
 color: var(–accent);
-min-width: 48px;
+min-width: 52px;
 text-align: right;
 }
-
-/* ── Run button ─────────────────────────────────────────────── */
-#runBtn {
-width: 100%;
-max-width: 580px;
-padding: 17px;
-border: none;
-border-radius: var(–r);
-background: var(–ink);
-color: var(–bg);
-font-family: ‘Syne’, sans-serif;
-font-size: 0.85rem;
-font-weight: 700;
-letter-spacing: 0.14em;
-text-transform: uppercase;
-cursor: pointer;
-transition: opacity 0.2s, transform 0.1s;
-}
-#runBtn:disabled { opacity: 0.25; cursor: not-allowed; }
-#runBtn:not(:disabled):active { transform: scale(0.98); }
-
-/* ── Results ────────────────────────────────────────────────── */
-.results {
-width: 100%;
-max-width: 580px;
-display: none;
-flex-direction: column;
-gap: 28px;
-}
-.results.show { display: flex; }
-
-.result-card {
-background: var(–card);
-border: 1px solid var(–border);
-border-radius: var(–r);
-overflow: hidden;
-}
-.result-header {
-padding: 14px 18px;
-display: flex;
-align-items: baseline;
-gap: 12px;
-border-bottom: 1px solid var(–border);
-}
-.result-tag {
-font-family: ‘Syne Mono’, monospace;
-font-size: 0.62rem;
-font-weight: 700;
-letter-spacing: 0.15em;
-text-transform: uppercase;
-padding: 3px 8px;
-border-radius: 4px;
-}
-.tag-a  { background: var(–accent);  color: #fff; }
-.tag-b  { background: var(–accent2); color: #fff; }
-.tag-f  { background: var(–accent3); color: #fff; }
-
-.result-desc {
-font-size: 0.7rem;
-color: var(–muted);
-font-family: ‘Syne Mono’, monospace;
-letter-spacing: 0.05em;
-}
-.canvas-wrap {
-padding: 16px;
-display: flex;
-justify-content: center;
-background: #f8f5f2;
-}
-.canvas-wrap canvas {
-max-width: 100%;
-height: auto;
-display: block;
-border-radius: 4px;
-}
-.result-footer {
-padding: 12px 18px;
-border-top: 1px solid var(–border);
-display: flex;
-justify-content: flex-end;
-}
-.dl-btn {
-font-family: ‘Syne Mono’, monospace;
-font-size: 0.62rem;
-letter-spacing: 0.1em;
-text-transform: uppercase;
-padding: 7px 14px;
-border-radius: 5px;
-border: 1px solid var(–border);
-background: transparent;
-color: var(–ink);
-cursor: pointer;
-transition: background 0.15s;
-}
-.dl-btn:hover { background: var(–bg); }
-
 .mode-toggle {
 font-family: 'Syne Mono', monospace;
 font-size: 0.62rem;
@@ -251,6 +154,81 @@ background: var(–accent2);
 border-color: var(–accent2);
 color: #fff;
 }
+
+/* ── Results ────────────────────────────────────────────────── */
+.results {
+width: 100%;
+max-width: 580px;
+display: none;
+flex-direction: column;
+gap: 20px;
+}
+.results.show { display: flex; }
+
+.result-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: var(–r);
+overflow: hidden;
+}
+.result-header {
+padding: 12px 16px;
+display: flex;
+align-items: baseline;
+gap: 12px;
+border-bottom: 1px solid var(–border);
+}
+.result-tag {
+font-family: 'Syne Mono', monospace;
+font-size: 0.62rem;
+font-weight: 700;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+padding: 3px 8px;
+border-radius: 4px;
+}
+.tag-a  { background: var(–accent);  color: #fff; }
+.tag-b  { background: var(–accent2); color: #fff; }
+.tag-f  { background: var(–accent3); color: #fff; }
+
+.result-desc {
+font-size: 0.68rem;
+color: var(–muted);
+font-family: 'Syne Mono', monospace;
+letter-spacing: 0.04em;
+}
+.canvas-wrap {
+padding: 12px;
+display: flex;
+justify-content: center;
+background: #f8f5f2;
+}
+.canvas-wrap canvas {
+max-width: 100%;
+height: auto;
+display: block;
+border-radius: 4px;
+}
+.result-footer {
+padding: 10px 16px;
+border-top: 1px solid var(–border);
+display: flex;
+justify-content: flex-end;
+}
+.dl-btn {
+font-family: 'Syne Mono', monospace;
+font-size: 0.62rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 7px 14px;
+border-radius: 5px;
+border: 1px solid var(–border);
+background: transparent;
+color: var(–ink);
+cursor: pointer;
+transition: background 0.15s;
+}
+.dl-btn:hover { background: var(–bg); }
 </style>
 
 </head>
@@ -264,12 +242,12 @@ color: #fff;
 <!-- Drop zone -->
 
 <div id="dropzone" onclick="fileInput.click()">
-  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
     <rect x="3" y="3" width="18" height="18" rx="2"/>
     <circle cx="8.5" cy="8.5" r="1.5"/>
     <polyline points="21 15 16 10 5 21"/>
   </svg>
-  <div class="dz-label">Tap to choose a photo<br><strong>or drop an image here</strong></div>
+  <div class="dz-label">Tap to choose a photo &nbsp;·&nbsp; <strong>or drop here</strong></div>
   <input type="file" id="fileInput" accept="image/*">
 </div>
 
@@ -284,20 +262,18 @@ color: #fff;
   </div>
 </div>
 
-<button id="runBtn" disabled>▶ Generate</button>
-
-<!-- Results -->
+<!-- Results (Final first) -->
 
 <div class="results" id="results">
 
   <div class="result-card">
     <div class="result-header">
-      <span class="result-tag tag-a">Result A</span>
-      <span class="result-desc">mirror bottom → mirror right → 4 faces</span>
+      <span class="result-tag tag-f">Final</span>
+      <span class="result-desc">B rotated 90°, same slice→reorder applied</span>
     </div>
-    <div class="canvas-wrap"><canvas id="canvasA"></canvas></div>
+    <div class="canvas-wrap"><canvas id="canvasFinal"></canvas></div>
     <div class="result-footer">
-      <button class="dl-btn" onclick="download('canvasA','mirrorweave_A.png')">↓ Save</button>
+      <button class="dl-btn" onclick="download('canvasFinal','mirrorweave_Final.png')">↓ Save</button>
     </div>
   </div>
 
@@ -314,12 +290,12 @@ color: #fff;
 
   <div class="result-card">
     <div class="result-header">
-      <span class="result-tag tag-f">Final</span>
-      <span class="result-desc">B rotated 90°, same slice→reorder applied</span>
+      <span class="result-tag tag-a">Result A</span>
+      <span class="result-desc">mirror bottom → mirror right → 4 faces</span>
     </div>
-    <div class="canvas-wrap"><canvas id="canvasFinal"></canvas></div>
+    <div class="canvas-wrap"><canvas id="canvasA"></canvas></div>
     <div class="result-footer">
-      <button class="dl-btn" onclick="download('canvasFinal','mirrorweave_Final.png')">↓ Save</button>
+      <button class="dl-btn" onclick="download('canvasA','mirrorweave_A.png')">↓ Save</button>
     </div>
   </div>
 
@@ -329,10 +305,10 @@ color: #fff;
 // ── Globals ───────────────────────────────────────────────────
 let loadedImage = null;
 let sliceMode = 'px'; // 'px' or 'pct'
+let debounceTimer = null;
 
 const fileInput    = document.getElementById('fileInput');
 const dropzone     = document.getElementById('dropzone');
-const runBtn       = document.getElementById('runBtn');
 const sliceWidthEl = document.getElementById('sliceWidth');
 const sliceValEl   = document.getElementById('sliceWidthVal');
 const modeToggleEl = document.getElementById('modeToggle');
@@ -343,17 +319,19 @@ const canvasFinal  = document.getElementById('canvasFinal');
 
 // ── UI ────────────────────────────────────────────────────────
 sliceWidthEl.addEventListener('input', () => {
-  sliceValEl.textContent = sliceWidthEl.value + (sliceMode === 'pct' ? '%' : 'px');
+  const v = parseFloat(sliceWidthEl.value);
+  sliceValEl.textContent = sliceMode === 'pct' ? v.toFixed(1) + '%' : v + 'px';
+  debouncedRun();
 });
 
 modeToggleEl.addEventListener('click', () => {
   if (sliceMode === 'px') {
     sliceMode = 'pct';
-    sliceWidthEl.min   = 1;
-    sliceWidthEl.max   = 50;
-    sliceWidthEl.step  = 1;
-    sliceWidthEl.value = 10;
-    sliceValEl.textContent = '10%';
+    sliceWidthEl.min   = 0.1;
+    sliceWidthEl.max   = 10;
+    sliceWidthEl.step  = 0.1;
+    sliceWidthEl.value = 2;
+    sliceValEl.textContent = '2.0%';
     modeToggleEl.textContent = '%';
     modeToggleEl.classList.add('active');
   } else {
@@ -366,6 +344,7 @@ modeToggleEl.addEventListener('click', () => {
     modeToggleEl.textContent = 'px';
     modeToggleEl.classList.remove('active');
   }
+  debouncedRun();
 });
 
 fileInput.addEventListener('change', e => loadFile(e.target.files[0]));
@@ -389,18 +368,21 @@ function loadFile(file) {
       if (w > maxSide || h > maxSide) {
         const scale = maxSide / Math.max(w, h);
         const sw = Math.round(w * scale), sh = Math.round(h * scale);
-        note = `<br><span style="color:#2c7bb6">&#8595; will be scaled to ${sw} &times; ${sh}px</span>`;
+        note = ` &rarr; <span style="color:#2c7bb6">${sw}&times;${sh}</span>`;
       }
       dropzone.querySelector('.dz-label').innerHTML =
-        `<strong>${file.name}</strong><br>${w} &times; ${h}px loaded${note}`;
-      runBtn.disabled = false;
+        `<strong>${file.name}</strong> &nbsp;${w}&times;${h}${note}`;
+      run(true);
     };
     img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
 }
 
-runBtn.addEventListener('click', run);
+function debouncedRun() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => run(false), 80);
+}
 
 // ── Helpers ───────────────────────────────────────────────────
 
@@ -510,7 +492,7 @@ function blit(src, dst) {
 }
 
 // ── Main ──────────────────────────────────────────────────────
-function run() {
+function run(scrollIntoView) {
   if (!loadedImage) return;
 
   // Result A: mirror bottom, then mirror right
@@ -520,21 +502,23 @@ function run() {
   blit(resultA, canvasA);
 
   const sliceW = sliceMode === 'pct'
-    ? Math.max(1, Math.round((parseInt(sliceWidthEl.value) / 100) * resultA.width))
+    ? Math.max(1, Math.round((parseFloat(sliceWidthEl.value) / 100) * resultA.width))
     : parseInt(sliceWidthEl.value);
 
   // Result B: slice A outside-in, reorder
   const resultB = sliceAndReorder(resultA, sliceW);
   blit(resultB, canvasB);
 
-  // Final: rotate B 90°, then same slice→reorder, then rotate display 90° CW
+  // Final: rotate B 90°, then same slice→reorder, then rotate back 90° CW
   const rotated     = rotate90CW(resultB);
   const sliced      = sliceAndReorder(rotated, sliceW);
   const resultFinal = rotate90CW(sliced);
   blit(resultFinal, canvasFinal);
 
   resultsEl.classList.add('show');
-  resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (scrollIntoView) {
+    resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 // ── Download ──────────────────────────────────────────────────
