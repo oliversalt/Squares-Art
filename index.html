@@ -231,6 +231,26 @@ cursor: pointer;
 transition: background 0.15s;
 }
 .dl-btn:hover { background: var(–bg); }
+
+.mode-toggle {
+font-family: 'Syne Mono', monospace;
+font-size: 0.62rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+padding: 4px 8px;
+border-radius: 4px;
+border: 1px solid var(–border);
+background: transparent;
+color: var(–muted);
+cursor: pointer;
+transition: background 0.15s, color 0.15s, border-color 0.15s;
+flex-shrink: 0;
+}
+.mode-toggle.active {
+background: var(–accent2);
+border-color: var(–accent2);
+color: #fff;
+}
 </style>
 
 </head>
@@ -260,6 +280,7 @@ transition: background 0.15s;
     <span class="ctrl-label">Slice Width</span>
     <input type="range" id="sliceWidth" min="4" max="200" value="40" step="2">
     <span class="ctrl-val" id="sliceWidthVal">40px</span>
+    <button class="mode-toggle" id="modeToggle" title="Toggle px / %">px</button>
   </div>
 </div>
 
@@ -307,12 +328,14 @@ transition: background 0.15s;
 <script>
 // ── Globals ───────────────────────────────────────────────────
 let loadedImage = null;
+let sliceMode = 'px'; // 'px' or 'pct'
 
 const fileInput    = document.getElementById('fileInput');
 const dropzone     = document.getElementById('dropzone');
 const runBtn       = document.getElementById('runBtn');
 const sliceWidthEl = document.getElementById('sliceWidth');
 const sliceValEl   = document.getElementById('sliceWidthVal');
+const modeToggleEl = document.getElementById('modeToggle');
 const resultsEl    = document.getElementById('results');
 const canvasA      = document.getElementById('canvasA');
 const canvasB      = document.getElementById('canvasB');
@@ -320,7 +343,29 @@ const canvasFinal  = document.getElementById('canvasFinal');
 
 // ── UI ────────────────────────────────────────────────────────
 sliceWidthEl.addEventListener('input', () => {
-  sliceValEl.textContent = sliceWidthEl.value + 'px';
+  sliceValEl.textContent = sliceWidthEl.value + (sliceMode === 'pct' ? '%' : 'px');
+});
+
+modeToggleEl.addEventListener('click', () => {
+  if (sliceMode === 'px') {
+    sliceMode = 'pct';
+    sliceWidthEl.min   = 1;
+    sliceWidthEl.max   = 50;
+    sliceWidthEl.step  = 1;
+    sliceWidthEl.value = 10;
+    sliceValEl.textContent = '10%';
+    modeToggleEl.textContent = '%';
+    modeToggleEl.classList.add('active');
+  } else {
+    sliceMode = 'px';
+    sliceWidthEl.min   = 4;
+    sliceWidthEl.max   = 200;
+    sliceWidthEl.step  = 2;
+    sliceWidthEl.value = 40;
+    sliceValEl.textContent = '40px';
+    modeToggleEl.textContent = 'px';
+    modeToggleEl.classList.remove('active');
+  }
 });
 
 fileInput.addEventListener('change', e => loadFile(e.target.files[0]));
@@ -338,8 +383,16 @@ function loadFile(file) {
     const img = new Image();
     img.onload = () => {
       loadedImage = img;
+      const w = img.naturalWidth, h = img.naturalHeight;
+      const maxSide = 2000;
+      let note = '';
+      if (w > maxSide || h > maxSide) {
+        const scale = maxSide / Math.max(w, h);
+        const sw = Math.round(w * scale), sh = Math.round(h * scale);
+        note = `<br><span style="color:#2c7bb6">&#8595; will be scaled to ${sw} &times; ${sh}px</span>`;
+      }
       dropzone.querySelector('.dz-label').innerHTML =
-        `<strong>${file.name}</strong><br>${img.naturalWidth} × ${img.naturalHeight}px loaded`;
+        `<strong>${file.name}</strong><br>${w} &times; ${h}px loaded${note}`;
       runBtn.disabled = false;
     };
     img.src = ev.target.result;
@@ -351,12 +404,20 @@ runBtn.addEventListener('click', run);
 
 // ── Helpers ───────────────────────────────────────────────────
 
-/** Draw an image onto a canvas, return the canvas */
+/** Draw an image onto a canvas, scaling down if either side exceeds 2000px */
 function imageToCanvas(img) {
   const c = document.createElement('canvas');
-  c.width  = img.naturalWidth  || img.width;
-  c.height = img.naturalHeight || img.height;
-  c.getContext('2d').drawImage(img, 0, 0);
+  let w = img.naturalWidth  || img.width;
+  let h = img.naturalHeight || img.height;
+  const maxSide = 2000;
+  if (w > maxSide || h > maxSide) {
+    const scale = maxSide / Math.max(w, h);
+    w = Math.round(w * scale);
+    h = Math.round(h * scale);
+  }
+  c.width  = w;
+  c.height = h;
+  c.getContext('2d').drawImage(img, 0, 0, w, h);
   return c;
 }
 
@@ -451,13 +512,16 @@ function blit(src, dst) {
 // ── Main ──────────────────────────────────────────────────────
 function run() {
   if (!loadedImage) return;
-  const sliceW = parseInt(sliceWidthEl.value);
 
   // Result A: mirror bottom, then mirror right
   const srcCanvas = imageToCanvas(loadedImage);
   const stepped   = mirrorBottom(srcCanvas);
   const resultA   = mirrorRight(stepped);
   blit(resultA, canvasA);
+
+  const sliceW = sliceMode === 'pct'
+    ? Math.max(1, Math.round((parseInt(sliceWidthEl.value) / 100) * resultA.width))
+    : parseInt(sliceWidthEl.value);
 
   // Result B: slice A outside-in, reorder
   const resultB = sliceAndReorder(resultA, sliceW);
